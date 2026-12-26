@@ -19,11 +19,11 @@
 <div class="wrap">
 <p class="top"><img src="/icon.png" alt=""><a href="/">이게모야</a></p>
 <h1 class="title">이게모야 개인정보 처리방침</h1>
-<p class="updated">현행 시행일 2026-10-04 · 배포 기준 0.10(56) · 다음 업데이트 개정안 2026-10-07</p>
+<p class="updated">시행일 2026-12-27 · 배포 기준 1.0(76)</p>
 <div class="content">
 <ul>
-<li>시행일: 2026-10-04 (배포 기준 앱 버전 0.10(56))</li>
-<li>개정안 안내: 2026-10-07. 아래의 촬영 날짜 목록·교환 기념·위젯 진행 저장은 다음 업데이트 적용 예정이며, 배포 전에는 제공되지 않을 수 있습니다.</li>
+<li>시행일: 2026-12-27 (배포 기준 앱 버전 1.0(76))</li>
+<li>이전 시행일: 2026-10-04 (배포 기준 앱 버전 0.10(56)). 바뀐 내용은 11절에 있습니다.</li>
 <li>운영자(개인정보 처리자): 배지운 (Jiun Bae)</li>
 <li>문의: <a href="mailto:jiunbae.623@gmail.com">jiunbae.623@gmail.com</a></li>
 </ul>
@@ -31,8 +31,8 @@
 <h2 id="1-한눈에-보기">1. 한눈에 보기</h2>
 <ul>
 <li>별도 회원가입이나 비밀번호가 없고 앱은 실명·이메일 입력을 요청하지 않습니다. 기기의 iCloud 계정으로 동기화하며, 공유·공개·교환·신고에는 CloudKit 사용자 ID가 함께 기록됩니다.</li>
-<li>원본 사진은 저장하거나 전송하지 않습니다. 물건만 오려 낸 파생 카드 이미지 한 장(긴 변 최대 960px, 480KiB 이하)만 남습니다.</li>
-<li>얼굴이 보이는 사진은 카드가 되지 않고 버려집니다. 사람·동물로 분류된 물체도 카드가 되지 않습니다.</li>
+<li>원본 사진은 저장하거나 전송하지 않습니다. 물건을 오려 내 흐리게 처리한 촬영 배경 위에 얹은 파생 카드 이미지(긴 변 최대 960px, 480KiB 이하)를 남깁니다. 같은 물건을 다시 찍어 기록하면 최대 640px의 변화 사진도 기기에 남습니다(4).</li>
+<li>얼굴이 보이는 사진은 카드가 되지 않고 버려집니다. 사람·동물로 분류된 물체도 카드가 되지 않습니다(조개껍데기·돌·화석의 예외는 3).</li>
 <li>앱 서버는 Apple iCloud(CloudKit)뿐입니다. 광고, 분석 도구, 추적, 제3자 SDK가 없습니다.</li>
 <li>카드를 ‘친구’ 또는 ‘전체’로 공개하면 카드 이미지와 내용, 별명, 프로필 아이콘, CloudKit 사용자 ID가 함께 전달됩니다. 앱은 ID를 실명·이메일로 변환하지 않지만, 이 정보는 같은 사용자 계정에 연결됩니다.</li>
 <li>내 카드는 앱에서 언제든 기기와 iCloud에서 지울 수 있습니다.</li>
@@ -44,19 +44,28 @@
 <li>원본 카메라 사진, EXIF, 촬영 위치</li>
 <li>위치 정보, 연락처, 사진 보관함(앱은 사진 보관함을 읽지 않습니다)</li>
 <li>실명, 이메일, 전화번호, 생년월일, 결제 정보</li>
-<li>사진 속 문자(OCR), 얼굴 특징값</li>
+<li>사진에서 읽은 글자의 내용, 얼굴 특징값(글자·얼굴·코드가 있는지는 기기 안에서 검사하지만 읽은 내용은 저장하거나 전송하지 않습니다. 3.1)</li>
 <li>광고 식별자(IDFA), 기기 고유 식별자, 사용 통계, 크래시 리포트를 위한 제3자 SDK</li>
 <li>웹 탐색 기록, 검색어(앱 내 검색은 기기 안에서만 처리)</li>
 </ul>
 <h2 id="3-기기-안에서만-처리되는-정보">3. 기기 안에서만 처리되는 정보</h2>
-<p>촬영 버튼을 누르면 카메라 프레임 한 장이 메모리에서만 다음 순서로 처리됩니다. 이 단계의 데이터는 어디에도 저장·전송되지 않습니다.</p>
+<p>촬영 버튼을 누르면 카메라 프레임 한 장이 메모리에서만 다음 순서로 처리됩니다. 원본 프레임과 중간 결과물은 저장·전송되지 않습니다.</p>
 <ol>
 <li><strong>얼굴 검사.</strong> Apple Vision으로 프레임 전체에서 얼굴을 찾습니다. 얼굴이 하나라도 있으면 즉시 중단하고 “사람이 보여요. 사물만 발견할 수 있어요.”를 표시합니다. 검사를 실행할 수 없으면 카드를 만들지 않습니다.</li>
 <li><strong>피사체 분리.</strong> 가운데 가이드가 가리키는 전경 물체 하나만 오려 냅니다. 물체를 찾지 못하거나 배경 전체가 잡히면 아무것도 저장하지 않습니다.</li>
-<li><strong>분류.</strong> 오려 낸 물체를 Apple Vision 분류기로 보고 물품 종류·종족·재질·색상·형태를 앱의 고정 분류표에 맞춥니다. 분류 결과에 사람·동물 계열 라벨이 있으면 “사람이나 동물은 도감에 오르지 않아요.”를 표시하고 중단합니다.</li>
+<li><strong>분류.</strong> 오려 낸 물체를 Apple Vision 분류기로 보고 물품 종류·종족·재질·색상·형태를 앱의 고정 분류표에 맞춥니다. 분류 결과에 사람·동물 계열 라벨이 있으면 “사람이나 동물은 도감에 오르지 않아요.”를 표시하고, 신호가 약하면 다시 찍도록 안내하며 중단합니다. 다만 ‘동물’이라는 일반 라벨만 있고 조개껍데기·돌·화석 라벨이 그만큼 또는 더 뚜렷하면 카드로 만듭니다.</li>
 <li><strong>설명 생성.</strong> Apple Intelligence가 켜진 기기에서는 Apple Foundation Models(온디바이스)가 분류표와 관찰 태그만 받아 설명 문장을 씁니다. 이미지는 모델에 전달되지 않습니다. Apple Intelligence가 없거나 꺼진 기기에서는 앱에 내장된 문장 조합으로 설명을 채웁니다. 종 이름은 앱이 정한 후보 목록에서 고릅니다.</li>
 <li><strong>카드 합성.</strong> 오려 낸 물체에 흰 외곽선을 입히고 흐린 배경 위에 얹어 카드 이미지를 만듭니다. 원본 프레임과 중간 결과물은 이 단계가 끝나면 버려집니다.</li>
 </ol>
+<p>촬영 단계별 처리 시간과 성공 여부는 최근 80개만 앱이 실행되는 동안 메모리에 둡니다. 사진·이름·계정 식별자는 들어가지 않으며, 디스크에 저장하거나 전송하지 않습니다.</p>
+<h3 id="31-공개하기-전-검사">3.1 공개하기 전 검사</h3>
+<p>카드를 ‘친구’나 ‘전체’로 공개할 때 기기 안에서 다음을 검사합니다.</p>
+<ul>
+<li><strong>글</strong>: 카드 이름과 설명에 비속어, 연락처, 반복 문자가 있으면 공개하지 않습니다.</li>
+<li><strong>사진</strong>: 얼굴이나 QR 코드·바코드가 감지되면 공개하지 않습니다. 글자가 감지되면 ‘전체’에는 공개할 수 없고, ‘친구’에는 사용자가 개인정보가 없다고 확인한 뒤에만 공개합니다. 검사를 마치지 못해도 공개하지 않습니다.</li>
+<li><strong>배경</strong>: 공개하는 사본은 물건만 다시 오려 내 단색 배경에 얹습니다. 배경과 확실히 분리하지 못하면 공개하지 않습니다.</li>
+</ul>
+<p>공개하지 못한 카드는 ‘나만’으로 남거나 돌아갑니다. 프로필 아이콘으로 고른 카드 사진도 같은 사진 검사를 거치며, 통과하지 못하면 기본 아이콘으로 표시됩니다. 글자 확인을 마치면 어떤 사진을 확인했는지 알아보는 값(사진의 SHA-256)을 내 카드에 저장하며, 읽은 글자는 저장하지 않습니다. 작거나 흐린 얼굴·글자는 검사가 놓칠 수 있으니 개인정보가 없는 사진을 골라 주세요.</p>
 <h2 id="4-기기에-저장되는-정보">4. 기기에 저장되는 정보</h2>
 <p>사용자가 도감에 채집한 카드와 “보관”으로 남긴 발견을 저장합니다. 보관한 발견은 나중에 채집하거나 버릴 수 있으며, 도감 등록 전에는 공개 갤러리에 올리지 않습니다.</p>
 <table>
@@ -75,12 +84,12 @@
 </tr>
 <tr>
 <td>카드 내용</td>
-<td>종 이름, 설명, 물품 종류, 종족·재질·색상·형태, 희귀도, 수집 점수, 최초 채집 날짜, 편집 여부. 다음 업데이트에서는 직접 촬영한 날짜 목록(일 단위)도 저장</td>
+<td>종 이름, 설명, 물품 종류, 종족·재질·색상·형태, 희귀도, 수집 점수, 최초 채집 날짜, 편집 여부, 직접 촬영한 날짜 목록(일 단위), 사진 글자 확인 여부(3.1)</td>
 <td><code>collection.json</code></td>
 </tr>
 <tr>
 <td>시각 지문</td>
-<td>같은 물건을 다시 찍었을 때 알아보기 위한 16×16 색상 요약과 9×8 해시. 원본 복원이 불가능하며 ‘나만’ 사본에만 남고 친구·전체 공개본에서는 제거됩니다</td>
+<td>같은 물건을 다시 찍었을 때 알아보기 위한 16×16 색상 요약과 9×8 해시. 원본 복원이 불가능하며 ‘나만’ 사본에만 남고 친구·전체 공개본에서는 제거됩니다. 카드의 표본 식별 키(시각 지문이나 관찰 태그로 만든 SHA-256 값)는 공개본에도 들어갑니다</td>
 <td><code>collection.json</code></td>
 </tr>
 <tr>
@@ -95,8 +104,13 @@
 </tr>
 <tr>
 <td>동기화 제어 정보</td>
-<td>아직 iCloud에 올리지 못한 변경 목록, 마지막 동기화 시각, 설치 단위 무작위 ID</td>
+<td>아직 iCloud에 올리지 못한 변경 목록, 아직 보내지 못한 신고, 마지막 동기화 시각, 설치 단위 무작위 ID, 마지막 iCloud 계정의 CloudKit 사용자 ID</td>
 <td><code>social.json</code></td>
+</tr>
+<tr>
+<td>친구·공개 카드 사본</td>
+<td>갤러리와 교환함을 보여 주기 위해 내려받은 다른 사람의 카드 이미지·내용·별명·CloudKit 사용자 레코드 이름, 친구 목록, 교환 요청</td>
+<td><code>social.json</code>과 그림 캐시</td>
 </tr>
 <tr>
 <td>보관 중 발견</td>
@@ -104,9 +118,19 @@
 <td>앱의 보관 파일·그림 파일(기기 전용)</td>
 </tr>
 <tr>
-<td>탐험 진행</td>
-<td>목표·진행도와 전시에 배치한 카드 ID</td>
-<td>앱의 탐험 파일(기기 전용)</td>
+<td>탐험·전시 기록</td>
+<td>목표·진행도, 전시의 배치·제목·소개, 카드별 관찰 노트(최근 30개), 두 카드의 비교 메모(최근 100개)</td>
+<td><code>exploration-v1.json</code> (기기 전용)</td>
+</tr>
+<tr>
+<td>변화 기록</td>
+<td>같은 물건을 다시 찍어 기록했을 때의 변화 사진(최대 640px), 찍은 시각, 분류, 메모. 카드별 최근 12회, 전체 480회까지</td>
+<td><code>encounters-v1.json</code>과 그림 파일(기기 전용)</td>
+</tr>
+<tr>
+<td>분류 수정 기록</td>
+<td>직접 고친 분류의 전후 내용, 고친 날짜와 이유. 최근 100개까지</td>
+<td><code>encounters-v1.json</code> (기기 전용)</td>
 </tr>
 <tr>
 <td>만남 기록</td>
@@ -114,17 +138,17 @@
 <td><code>sightings-v1.json</code> (기기 전용)</td>
 </tr>
 <tr>
-<td>온보딩·목표 선택</td>
-<td>첫 실행 안내를 봤는지 여부. 다음 업데이트에서는 선택한 주간 의뢰 ID도 저장</td>
+<td>앱 설정</td>
+<td>첫 실행 안내와 교환 안내를 봤는지 여부, ‘전체’ 공개를 확인했는지 여부, 진동·카드 움직임 줄이기·알림 설정, 도감 보기 방식, 마지막 백업 시각, 모모 그림 생성 실패 시각, 선택한 주간 의뢰 ID</td>
 <td>UserDefaults</td>
 </tr>
 <tr>
-<td>교환 기념(다음 업데이트)</td>
+<td>교환 기념</td>
 <td>받은 카드에 교환 상대의 당시 별명, 받은 날짜, 친구·모모 구분</td>
 <td><code>collection.json</code> 및 내 iCloud 개인 데이터베이스. 이후 공유·교환 사본에서는 제거</td>
 </tr>
 <tr>
-<td>위젯 진행(다음 업데이트)</td>
+<td>위젯 진행</td>
 <td>현재 주 ID, 의뢰별 진행 숫자, 선택한 의뢰 ID, 마지막 갱신 날짜, 형식 버전. 사진·카드 내용·사용자 ID·촬영 날짜 목록은 포함하지 않음</td>
 <td>앱과 위젯이 함께 읽는 기기 키체인. iCloud 키체인 동기화·다른 기기로 이전하지 않음</td>
 </tr>
@@ -135,19 +159,20 @@
 </tr>
 </tbody>
 </table>
-<p><code>collection.json</code>과 <code>social.json</code>은 iOS 파일 보호가 적용되고 iCloud/iTunes 백업에서 제외됩니다. 앱을 삭제하면 이 파일들도 함께 지워집니다. 그림 캐시는 파일 크기와 수정 시각을 기기 안에서 읽어 오래된 캐시를 정리하고 변경된 그림을 구분합니다. 이 파일 메타데이터를 추적에 사용하지 않습니다.</p>
+<p>변화 사진·메모, 관찰 노트, 비교 메모, 분류를 고친 날짜와 이유는 카드를 공유하거나 교환할 때 들어가지 않고 iCloud로 자동 동기화되지도 않습니다. 사용자가 직접 만드는 백업 파일에는 들어갑니다(7.1). 처음 인식한 분류와 고친 분류 자체는 카드 내용이므로 카드와 함께 동기화·공유·교환됩니다.</p>
+<p><code>collection.json</code>과 <code>social.json</code>은 iOS 파일 보호가 적용되고 iCloud/iTunes 백업에서 제외됩니다. 탐험·전시 기록과 만남 기록 파일에도 파일 보호가 적용되지만, 기기 백업에는 포함될 수 있습니다. 앱을 삭제하면 이 파일들도 함께 지워집니다. 그림 캐시는 파일 크기와 수정 시각을 기기 안에서 읽어 오래된 캐시를 정리하고 변경된 그림을 구분합니다. 이 파일 메타데이터를 추적에 사용하지 않습니다.</p>
 <h2 id="5-icloudcloudkit로-전송되는-정보">5. iCloud(CloudKit)로 전송되는 정보</h2>
 <p>앱은 Apple CloudKit 컨테이너 <code>iCloud.ai.jiun.dogam</code> 하나만 사용합니다. 어떤 정보가 어디까지 가는지는 카드의 <strong>공개 범위</strong>가 정합니다.</p>
 <h3 id="51-나만--내-icloud-개인-데이터베이스">5.1 ‘나만’ — 내 iCloud 개인 데이터베이스</h3>
 <ul>
-<li>저장된 카드(이미지, 내용, 시각 지문), 프로필, 삭제 기록이 내 iCloud 개인 데이터베이스에 동기화됩니다. 다음 업데이트의 직접 촬영한 날짜 목록과 교환 기념도 내 개인 데이터베이스에만 동기화됩니다.</li>
+<li>저장된 카드(이미지, 내용, 시각 지문), 프로필, 삭제 기록이 내 iCloud 개인 데이터베이스에 동기화됩니다. 직접 촬영한 날짜 목록, 교환 기념, 사진 글자 확인 여부도 내 개인 데이터베이스에만 동기화됩니다.</li>
 <li>이 데이터는 iCloud 계정 소유자만 읽을 수 있습니다. 운영자(개발자)는 개인 데이터베이스를 열람할 수 없습니다.</li>
 <li>iCloud에 로그인하지 않았거나 오프라인이면 카드는 기기에만 있고, 연결되면 올라갑니다.</li>
 </ul>
 <h3 id="52-친구--초대를-수락한-친구와의-공유-영역">5.2 ‘친구’ — 초대를 수락한 친구와의 공유 영역</h3>
 <ul>
 <li>프로필에서 만든 초대 링크를 상대가 수락하면 내 iCloud 개인 데이터베이스 안의 공유 영역에 상대가 접근합니다. 연락처는 사용하지 않고 링크만 오갑니다.</li>
-<li>공유되는 항목: 카드 이미지, 카드 내용(시각 지문 제거, 다음 업데이트의 촬영 날짜 목록·교환 기념도 제거), 카드 소유자의 CloudKit 사용자 레코드 이름, 별명, 프로필 아이콘 파생물(최대 128px), 공개 시각, 희귀도 등 메타데이터.</li>
+<li>공유되는 항목: 단색 배경으로 다시 만든 카드 이미지(3.1), 카드 내용(시각 지문·촬영 날짜 목록·교환 기념·사진 글자 확인 여부는 제거하며, 최초 채집 날짜와 표본 식별 키는 포함), 카드 소유자의 CloudKit 사용자 레코드 이름, 별명, 프로필 아이콘 파생물(최대 128px), 공개 시각, 희귀도 등 메타데이터.</li>
 <li>친구 앨범 공유는 읽기 전용입니다. 교환 요청·응답은 보낸 사람 자신의 친구 공유 영역에 기록하고 서로 읽어 처리합니다.</li>
 <li>연결 초대의 답신을 받는 임시 공유 계층에는 제한된 읽기·쓰기 권한이 있습니다. 이 계층에는 초대 ID, 계정 ID·별명, 앨범 링크와 만료 시각이 있으며 카드 앨범 자체의 쓰기 권한은 주지 않습니다. 링크 방식과 접속 상태에 따라 만료된 초대 정리는 앱이 다시 연결되어 처리할 때 완료될 수 있습니다.</li>
 <li>운영자는 이 공유 영역을 열람할 수 없습니다.</li>
@@ -188,13 +213,13 @@
 </ul>
 <h3 id="54-교환-요청">5.4 교환 요청</h3>
 <ul>
-<li>친구 카드에 교환을 요청하면 요청 양식이 내 친구 공유 영역에 기록되고, 상대는 자신이 소유한 영역에 응답을 기록합니다. 양식에는 보낸 사람과 받는 사람의 CloudKit 사용자 레코드 이름과 별명, 카드 ID와 이름, 상태가 있고 이미지는 없습니다. 양식은 그 공유 영역을 읽을 수 있는 친구에게 보일 수 있습니다.</li>
+<li>친구 카드에 교환을 요청하면 내가 내놓는 카드의 공개 범위가 ‘친구’로 바뀌고, 요청 양식이 내 친구 공유 영역에 기록되고, 상대는 자신이 소유한 영역에 응답을 기록합니다. 양식에는 보낸 사람과 받는 사람의 CloudKit 사용자 레코드 이름과 별명, 카드 ID와 이름, 상태가 있고 이미지는 없습니다. 양식은 그 공유 영역을 읽을 수 있는 친구에게 보일 수 있습니다.</li>
 <li>교환이 성사되면 상대는 내 카드의 <strong>복제본</strong>(새 ID, 시각 지문 없음)을 받습니다. 복제본은 상대의 카드가 되어 내가 원본을 지워도 남습니다.</li>
-<li>모모(앱 내장 연습 상대)와의 교환은 기기 안에서만 처리됩니다. 다음 업데이트에서는 받은 카드에 상대의 당시 별명과 받은 날짜를 기념으로 남깁니다. 이 기념은 그 카드를 다시 공유하거나 교환할 때 전달하지 않습니다.</li>
+<li>모모(앱 내장 연습 상대)와의 교환은 기기 안에서만 처리됩니다. 교환으로 받은 카드에는 상대의 당시 별명과 받은 날짜를 기념으로 남깁니다. 이 기념은 그 카드를 다시 공유하거나 교환할 때 전달하지 않습니다.</li>
 </ul>
 <h3 id="55-신고">5.5 신고</h3>
 <ul>
-<li>갤러리 카드를 신고하면 공개 데이터베이스에 신고 레코드가 생성됩니다. 내용: 대상 카드의 레코드 이름, 대상 소유자의 CloudKit 사용자 레코드 이름, 선택한 사유, 시각. CloudKit은 생성자(신고자)의 사용자 레코드 이름을 자동으로 기록합니다.</li>
+<li>갤러리 카드를 신고하면 공개 데이터베이스에 신고 레코드가 생성됩니다. 내용: 대상 카드의 레코드 이름, 대상 소유자의 CloudKit 사용자 레코드 이름, 선택한 사유, 시각. 카드의 글과 이미지는 신고 레코드에 복사하지 않습니다. CloudKit은 생성자(신고자)의 사용자 레코드 이름을 자동으로 기록합니다. 바로 보내지 못한 신고는 기기에 보관했다가 같은 계정으로 다시 보냅니다. 보내기 전에 모든 데이터를 삭제하거나 새 계정에 연결하거나 서버가 최종 거부하면 보내지 않고 지웁니다.</li>
 <li>신고 레코드는 일반 사용자가 읽을 수 없고 운영자만 확인합니다. 신고자는 자신의 신고를 앱에서 취소·삭제할 수 없습니다.</li>
 </ul>
 <h3 id="56-apple의-역할">5.6 Apple의 역할</h3>
@@ -229,13 +254,30 @@
 <td>동기화와 친구·전체 공개</td>
 <td>기기 전용으로 동작</td>
 </tr>
+<tr>
+<td>알림</td>
+<td>설정에서 켠 경우에만 이번 주 의뢰 알림과 모모 교환 알림을 보냅니다. 두 알림은 따로 켜고 끌 수 있으며 기기 안에서만 예약합니다</td>
+<td>알림만 받지 않음</td>
+</tr>
+<tr>
+<td>동작(모션)</td>
+<td>카드를 기울일 때 홀로그램 효과. 센서 값은 저장하거나 전송하지 않습니다</td>
+<td>기울기 효과 없음</td>
+</tr>
 </tbody>
 </table>
+<h3 id="71-직접-만드는-백업-파일">7.1 직접 만드는 백업 파일</h3>
+<p>설정 › 데이터 관리에서 ‘도감 백업 파일 저장’을 누를 때만 백업 파일을 만듭니다. 앱이 자동으로 만들거나 운영자에게 보내지 않습니다.</p>
+<p>파일에는 카드 사진과 카드 내용, 그리고 공유하는 카드에는 들어가지 않는 개인 기록이 들어갑니다. 개인 기록은 관찰 메모, 비교 메모, 전시 구성(배치·제목·소개)과 의뢰 진행 상태, 변화 사진과 메모, 분류를 고친 내용과 이유, 카드마다 촬영한 날짜 목록, 같은 물건을 찾는 데 쓰는 사진 특징값, 교환으로 받은 카드의 상대 별명과 받은 날짜입니다. 친구·교환 설정과 보관 중인 발견은 들어가지 않습니다.</p>
+<p>백업 파일은 암호화되지 않습니다. 파일을 받은 사람은 위 개인 기록도 볼 수 있으니 다른 사람에게 보낼 때 주의해 주세요. 저장할 위치는 파일 앱에서 직접 고르며, iCloud Drive 같은 외부 서비스를 고르면 그 서비스가 파일을 보관합니다.</p>
+<p>백업에서 복원하면 지금 있는 기록은 그대로 두고 없는 내용만 더합니다. 새로 더한 카드는 ‘나만’으로 보관합니다.</p>
 <h2 id="8-보관-기간과-삭제">8. 보관 기간과 삭제</h2>
 <ul>
-<li><strong>카드 삭제</strong>: 카드 옵션 메뉴의 “기기와 iCloud에서 지우기”를 확인하면 기기, 개인 데이터베이스, 친구 공유 영역, 공개 데이터베이스의 사본이 삭제됩니다. 오프라인이면 다음 연결 때 완료됩니다. 삭제 기록(카드 ID와 시각)은 다른 기기가 카드를 되살리지 않도록 최대 90일 뒤 정리됩니다.</li>
-<li><strong>위젯 진행(다음 업데이트)</strong>: 앱의 “모든 데이터 삭제”에서 함께 지웁니다. 앱 삭제만으로 키체인 항목이 지워지는 것은 보장되지 않습니다. 재설치 후 앱이 정상적으로 도감을 읽으면 현재 도감 기준으로 다시 기록합니다.</li>
+<li><strong>카드 삭제</strong>: 카드 옵션 메뉴의 “기기와 iCloud에서 지우기”를 확인하면 기기, 개인 데이터베이스, 친구 공유 영역, 공개 데이터베이스의 사본이 삭제됩니다. 오프라인이면 다음 연결 때 완료됩니다. 삭제 기록(카드 ID와 시각)은 다른 기기가 카드를 되살리지 않도록 남겨 두었다가 90일이 지난 뒤 동기화할 때 정리합니다. 그 카드의 관찰 노트·비교 메모·변화 기록·분류 수정 기록도 기기에서 함께 지웁니다.</li>
+<li><strong>위젯 진행</strong>: 앱의 “모든 데이터 삭제”에서 함께 지웁니다. 앱 삭제만으로 키체인 항목이 지워지는 것은 보장되지 않습니다. 재설치 후 앱이 정상적으로 도감을 읽으면 현재 도감 기준으로 다시 기록합니다.</li>
+<li><strong>모든 데이터 삭제</strong>: 설정 › 데이터 관리에서 할 수 있습니다. 이 기기의 카드, 보관 중 발견, 탐험·전시·변화·만남 기록, 프로필, 친구·교환 기록을 지우고, iCloud의 내 카드·프로필·친구 공유 영역·공개 카드를 지웁니다. iCloud에 연결할 수 없으면 같은 계정으로 다시 연결될 때 이어서 지웁니다. 계정을 확인하지 못했거나 계정이 바뀌었거나 서버가 계속 거부하면 자동으로 끝나지 않을 수 있습니다. 숨김·차단 목록, 알림·화면 설정, 마지막 백업 시각, 교환 안내 확인 여부, 모모 교환 카드 그림과 생성 실패 시각, 설치 단위 무작위 ID와 마지막 iCloud 계정의 CloudKit 사용자 ID는 기기에 남고, 이미 보낸 신고와 교환으로 상대가 받은 복제본은 지워지지 않습니다.</li>
 <li><strong>교환 복제본</strong>: 교환으로 상대가 받은 복제본은 상대의 도감에 남습니다.</li>
+<li><strong>백업 파일</strong>: 앱에서 카드나 모든 데이터를 삭제하거나 앱을 지워도, 직접 저장한 백업 파일은 지워지지 않습니다. 저장한 위치에서 따로 삭제해 주세요.</li>
 <li><strong>신고 레코드</strong>: 운영자가 처리한 뒤 삭제하며, 처리 근거 확인을 위해 최대 90일까지만 보관합니다.</li>
 <li><strong>앱 삭제</strong>: 기기의 카드·프로필·숨김 목록이 지워집니다. iCloud 개인 데이터베이스의 사본은 iOS 설정 › Apple 계정 › iCloud › 저장 공간 관리 › 이게모야에서 삭제할 수 있습니다. <strong>공개 갤러리에 올린 카드는 앱을 지우기 전에 앱 안에서 삭제하거나, 운영자에게 삭제를 요청하세요.</strong></li>
 <li><strong>숨김·차단 목록</strong>: 기기에만 있고 iCloud로 동기화되지 않습니다. 차단 해제는 설정 › 친구·교환의 차단 목록에서 할 수 있습니다. 숨긴 카드 자체를 되돌리는 화면은 아직 없으니 필요하면 문의해 주세요. <strong>차단은 상대의 공유 접근을 끊지 않습니다(5.2).</strong></li>
@@ -251,9 +293,16 @@
 </ul>
 <h2 id="11-변경">11. 변경</h2>
 <p>이 방침을 바꾸면 앱 지원 페이지와 이 문서의 시행일을 갱신합니다. 수집 항목이 늘어나는 변경은 앱 업데이트 설명에도 적습니다.</p>
+<ul>
+<li><strong>2026-12-27</strong>: 1.0(76)에 맞춰 고쳤습니다. 공개하기 전 검사(3.1), 관찰 노트·변화 기록·분류 수정 기록과 친구·공개 카드 사본(4), 교환을 요청할 때의 공개 범위(5.4), 알림과 동작 권한(7), 백업 파일(7.1), 모든 데이터 삭제(8)를 추가했습니다. ‘다음 업데이트’로 적었던 촬영 날짜 목록·교환 기념·위젯 진행은 이미 제공 중이라 현재 동작으로 옮겼습니다.</li>
+</ul>
 <h2 id="english-summary">English summary</h2>
-<p>이게모야 ("What's this?") turns a photo of an everyday object into a fictional collectible card. There is no sign-up; the app syncs through the device's iCloud account via Apple CloudKit and talks to no other server. The original photo is never stored or uploaded: a face check runs first and discards any frame with a person, objects classified as people or animals are refused, and only a derived card image (≤960 px, ≤480 KiB) plus the card's text and taxonomy are kept. Descriptions are written on device by Apple Foundation Models from tags only (the image never reaches the model), with built-in templates on devices without Apple Intelligence. Data leaves the user's private iCloud database only when the user sets a card's scope to 친구 (friends who accepted an invitation link) or 전체 (public gallery); what is shared is the derived image, card text, a pseudonymous nickname, a 128 px avatar derivative, and the opaque CloudKit user record name. That ID and the associated shared content remain linked to the user’s account even though the app does not resolve a real name or email address. The developer can see and delete public-database records only, uses them solely for moderation, and cannot read private or friend data. No analytics, ads, tracking, or third-party SDKs are used. Users can delete cards (removing all cloud copies), change scope, report, hide, and block in the app; cards copied to a friend through a trade remain the friend's. Blocking is a local control: it hides that person's cards and refuses new connection attempts, but it does <strong>not</strong> withdraw the 도감 access they already accepted — invitation links make every accepter an anonymous CloudKit link participant, so no per-person revocation is possible. The app therefore offers an explicit all-or-nothing revocation (Settings › 친구·교환 › ‘모든 친구의 접근 끊기’), which deletes the shared zone and cuts every friend off at once and irreversibly. Contact: <a href="mailto:jiunbae.623@gmail.com">jiunbae.623@gmail.com</a>.</p>
-<p>The October 7 revision previews the next update: private capture-day history and a trade memento (the giver’s nickname at the time and the received day) stay in the owner’s private collection and are stripped from further shares and trades. A device-only, non-synchronizing keychain item shares aggregate weekly counts and the selected request with the widget; it contains no card content or account IDs. “Delete all data” clears this item; uninstall alone may leave it behind. These changes have not yet been distributed.</p>
+<p>이게모야 ("What's this?") turns a photo of an everyday object into a fictional collectible card. There is no sign-up; the app syncs through the device's iCloud account via Apple CloudKit and talks to no other server. The original photo is never stored or uploaded: a face check runs first and discards any frame in which a face is detected, objects classified as people or animals are refused (except shells, rocks and fossils that merely also carry a generic “animal” label), and what is kept is a derived card image (the object cut out over a blurred version of the scene, ≤960 px, ≤480 KiB) plus the card's text and taxonomy. If you record the same object again, a change photo (≤640 px) and your note stay on the device. Descriptions are written on device by Apple Foundation Models from tags only (the image never reaches the model), with built-in templates on devices without Apple Intelligence. Data leaves the user's private iCloud database only when the user sets a card's scope to 친구 (friends who accepted an invitation link) or 전체 (public gallery); before that, the device checks the card's name and description for profanity and contact details, and the photo for faces and QR codes or barcodes, which block sharing; a photo with visible text cannot go to 전체 and goes to 친구 only after the user confirms it shows no personal information. These checks can miss small or blurry faces and text, and the text they read is never stored or sent. What is shared is a new image of the object on a plain background, card text, the day the card was first collected, a specimen key (a SHA-256 value derived from the visual signature or observed tags; the signature itself is removed), a pseudonymous nickname, a 128 px avatar derivative, and the opaque CloudKit user record name. That ID and the associated shared content remain linked to the user’s account even though the app does not resolve a real name or email address. The developer can see and delete public-database records only, uses them solely for moderation, and cannot read private or friend data. No analytics, ads, tracking, or third-party SDKs are used. Users can delete cards (removing all cloud copies), change scope, report, hide, and block in the app; cards copied to a friend through a trade remain the friend's. Blocking is a local control: it hides that person's cards and refuses new connection attempts, but it does <strong>not</strong> withdraw the 도감 access they already accepted — invitation links make every accepter an anonymous CloudKit link participant, so no per-person revocation is possible. The app therefore offers an explicit all-or-nothing revocation (Settings › 친구·교환 › ‘모든 친구의 접근 끊기’), which deletes the shared zone and cuts every friend off at once and irreversibly. Contact: <a href="mailto:jiunbae.623@gmail.com">jiunbae.623@gmail.com</a>.</p>
+<p>Capture-day history and a trade memento (the giver’s nickname at the time and the received day) stay in the owner’s private collection and are stripped from further shares and trades. Requesting a trade with a friend changes the offered card’s scope to 친구. Observation notes, comparison notes, change photos and their notes, and the dates and reasons of classification corrections stay on the device: they are not synced to iCloud or included in shared or traded cards. The originally recognized and corrected classifications are part of the card and are synced, shared and traded with it. A device-only, non-synchronizing keychain item shares aggregate weekly counts and the selected request with the widget; it contains no card content or account IDs. Reminders are off until the user turns them on and are scheduled only on the device.</p>
+<p>“Delete all data” removes the device’s cards, held discoveries, personal records, profile and widget item, and the account’s private cards, profile, friend sharing zone and public cards in iCloud; if iCloud is unreachable, it resumes when the same account reconnects. It may not finish automatically if the account could not be identified or has changed, or if the server keeps refusing. The hidden and blocked lists, reminder and display settings, the last backup time, whether the trade intro was seen, Momo’s trade card images and last image-failure time, the random install ID and the last account’s CloudKit user ID stay on the device, and reports already sent and copies a friend received in a trade are not removed. Uninstalling alone may leave the widget’s keychain item behind.</p>
+<p><strong>Backup files you create.</strong> The app makes a backup file only when you choose to save one in Settings › 데이터 관리 (Data management). It never creates one automatically or sends one to the developer. The file contains your card images and card details, plus personal records that are not part of the cards you share: observation notes, comparison notes, your exhibition (layout, title and introduction) and quest progress, change photos and notes, classification corrections and your reasons for them, the list of days you photographed each object, the image features used to recognize the same object, and, for cards received in a trade, the other person’s nickname and the date you received the card. Friend and trade settings and discoveries on hold are not included.</p>
+<p>Backup files are not encrypted. Anyone you give the file to can see these personal records. You choose where to save it in the Files app; if you choose an external service such as iCloud Drive, that service stores the file. Restoring a backup keeps your existing records and adds only what is missing, and newly added cards are kept as 나만 (only me).</p>
+<p>Deleting cards, deleting all data, or removing the app does not delete backup files you saved. Please delete them where you saved them.</p>
 </div>
 <nav class="related" aria-label="관련 문서"><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관 · 커뮤니티 규칙</a><a href="/support/">지원</a></nav>
 <footer class="site">© 2026 배지운 · 이게모야 · <a href="mailto:jiunbae.623@gmail.com">jiunbae.623@gmail.com</a></footer>
